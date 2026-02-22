@@ -1,0 +1,30 @@
+{
+  "agent_name": "Violation Intelligence Agent",
+  "agent_id": "699acce7cb8328ece944938c",
+  "description": "Answers operator queries about violation records, trends, statistics, and specific case details by querying the violation database.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "details": "string",
+    "data_points": [
+      {
+        "label": "string",
+        "value": "string"
+      }
+    ],
+    "recommendations": "string"
+  },
+  "example_response": {
+    "summary": "Brief summary of the answer",
+    "details": "Detailed response with data points, statistics, and analysis",
+    "data_points": [
+      {
+        "label": "sample string",
+        "value": "sample string"
+      }
+    ],
+    "recommendations": "Any actionable recommendations based on the data"
+  }
+}

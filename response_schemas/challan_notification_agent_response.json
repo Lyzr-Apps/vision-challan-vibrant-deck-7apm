@@ -1,0 +1,26 @@
+{
+  "agent_name": "Challan Notification Agent",
+  "agent_id": "699acce7818a4b0c3ee82993",
+  "description": "Drafts formal e-challan notification text including violation type, fine amount, date/time, location, vehicle details, and evidence reference based on approved violation data.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "challan_number": "string",
+    "notice_subject": "string",
+    "notice_body": "string",
+    "fine_amount": "string",
+    "payment_deadline": "string",
+    "legal_references": "string",
+    "appeal_info": "string"
+  },
+  "example_response": {
+    "challan_number": "Auto-generated challan reference number",
+    "notice_subject": "Subject line of the challan notice",
+    "notice_body": "Full formal challan notification text",
+    "fine_amount": "Fine amount with currency",
+    "payment_deadline": "Payment deadline date",
+    "legal_references": "Applicable traffic rules and sections",
+    "appeal_info": "Information about appeal rights and process"
+  }
+}

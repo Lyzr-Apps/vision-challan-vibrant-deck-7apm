@@ -1,0 +1,16 @@
+{
+  "agents": [
+    {
+      "agent_id": "699acce7cb8328ece944938c",
+      "name": "Violation Intelligence Agent",
+      "node_id": "violation_intelligence_agent"
+    },
+    {
+      "agent_id": "699acce7818a4b0c3ee82993",
+      "name": "Challan Notification Agent",
+      "node_id": "challan_notification_agent"
+    }
+  ],
+  "provider_id": "openai",
+  "model": "gpt-4.1"
+}

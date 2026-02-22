@@ -1,0 +1,87 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Operator Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "violation_intelligence_agent",
+        "type": "Agent",
+        "label": "Violation Intelligence Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699acce7cb8328ece944938c"
+      },
+      {
+        "id": "challan_notification_agent",
+        "type": "Agent",
+        "label": "Challan Notification Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699acce7818a4b0c3ee82993"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "violation_intelligence_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "challan_notification_agent"
+      },
+      {
+        "source": "violation_intelligence_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "challan_notification_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "699acce7cb8328ece944938c",
+      "name": "Violation Intelligence Agent",
+      "description": "Answers operator queries about violation records, trends, statistics, and specific case details by querying the violation database.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "response_schema": {
+        "summary": "string",
+        "details": "string",
+        "data_points": [{"label": "string", "value": "string"}],
+        "recommendations": "string"
+      }
+    },
+    {
+      "agent_id": "699acce7818a4b0c3ee82993",
+      "name": "Challan Notification Agent",
+      "description": "Drafts formal e-challan notification text including violation type, fine amount, date/time, location, vehicle details, and evidence reference based on approved violation data.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "response_schema": {
+        "challan_number": "string",
+        "notice_subject": "string",
+        "notice_body": "string",
+        "fine_amount": "string",
+        "payment_deadline": "string",
+        "legal_references": "string",
+        "appeal_info": "string"
+      }
+    }
+  ]
+}
